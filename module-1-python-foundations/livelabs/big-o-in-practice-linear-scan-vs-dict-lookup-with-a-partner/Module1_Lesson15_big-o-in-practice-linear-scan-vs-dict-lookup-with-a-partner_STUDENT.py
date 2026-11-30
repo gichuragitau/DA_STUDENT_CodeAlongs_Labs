@@ -28,7 +28,7 @@ print('----- 1. Setup: A Class and Its Objects -----')
 # TODO: define SupplyItem with __init__ storing name, count,
 # department
 class SupplyItem:
-    def __init__ (self,name, count, department):
+    def __init__ (self, name, count, department):
      self.name 
      self.count
      self.department
@@ -88,9 +88,12 @@ found = find_by_name_linerar(supplies, "Tape")
 print('----- 3. Search 2: Dict-Keyed Lookup -----')
 # TODO: build supplies_by_name as a dict comprehension keyed by
 # each item's .name, valued as the item itself
-
+supplies_by_name = {item.name: item for item in supplies}
 
 # TODO: look up "Tape" with .get(), then print its name and count
+
+found = supplies_by_name.get("Tape")
+print(found.name, found.count)
 
 # PREDICT before you run: What does supplies_by_name.get("Nope") return? Agree
 #                         on a guess with your partner, then add
