@@ -237,8 +237,8 @@ def count_reaching_outside(records):
 
 print("cutoff", sessions_cutoff, "gives", count_reaching_outside(signups))
 
- sessions_cutoff = 2
-
+sessions_cutoff = 2
+ 
 # ===== Step 4: Pass the Last Member In and Out, Then Trigger an UnboundLocalError =====
 # The coordinator wants each sign-up printed next to the one before it. The
 # top half is yours to write. The bottom half is written for you, and is
