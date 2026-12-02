@@ -122,6 +122,8 @@ print("swim only:  ", total_sessions(swim_only))
 #
 # 1. Predict both returned: counts in a comment, reading the third field
 #    down the file: once for 4 or more, once for 2 or more.
+#Sessions that are four or more = 7 Sessions
+#Sessions that are two or more = 11 Sessions
 # 2. Write count_long_bookings(records, minimum) so it counts the records
 #    whose sessions number is minimum or more, and returns that count.
 # 3. Write show_long_bookings(records, minimum) so it prints a sentence with
@@ -140,7 +142,6 @@ def count_long_bookings(records, minimum):
     # TODO: count the records whose sessions number is `minimum` or more
     count = 0
     for row in records:
-        member, class_name, session = row.split(',')
         if int(session) >= minimum:
             count += 1
     # TODO: return the count
@@ -167,13 +168,21 @@ print("what show_long_bookings handed back:", handed_back)
 # - Your two totals. Whole file, and Swim only. If your numbers differ from
 #   another group's, say so. You read the same file, so one of you has a bug
 #   worth finding.
+#Total in Whole file 45
+#Total in Swim only 15
+
 # - Your function next to the loop it replaced. Name the specific thing that
 #   got easier. Not "cleaner."
+#It was easier for python to loop through the data and filter the specific counts.
+
 # - What show_long_bookings handed back, and why. Say what that tells you
 #   about return versus print.
+#show-long-bookings handed back "none cutoff 4 gives none"
+
 # - Which name is the parameter and which value is the argument, pointing at
 #   your own two lines.
-#
+#parameter is in the def line the argument is when it is called
+
 # Be ready to answer "why did you do it that way?"
 
 # Your notes for the share out:
@@ -193,12 +202,20 @@ print("what show_long_bookings handed back:", handed_back)
 #    Day 1's second step. All you are predicting here is which of those two
 #    numbers each of the two identical-looking calls prints. Write both in a
 #    comment, and write why.
+
+#Cutoff of 4 gives 7 because there are 7 rows with 4 or more sessions
+#Cutoff of 2 gives 11 because there are 11 rows with 2 or more sessions
+
 # 2. Write count_reaching_outside(records) so it counts the same thing
 #    count_long_bookings does, but takes no minimum parameter. It reads
 #    sessions_cutoff from outside the function instead.
+# def count_reaching_outside(records):
+    
 # 3. Call it once at a cutoff of 4, printing the result.
+
 # 4. Call it again, unchanged, after sessions_cutoff becomes 2, and print
 #    that result too. The call line is identical both times.
+
 # 5. Print count_long_bookings(signups, 4) underneath for comparison.
 #
 # Both versions run clean. Decide which of the two you would trust in a file
@@ -209,14 +226,18 @@ sessions_cutoff = 4
 def count_reaching_outside(records):
     # TODO: same count as count_long_bookings, but take NO minimum
     # parameter. Read sessions_cutoff from outside the function instead.
-    pass
-
-print("cutoff", sessions_cutoff, "gives", count_reaching_outside(signups))
-
-sessions_cutoff = 2
+    count = 0
+    for record in records:
+        if int(record.split("'")[2]) <= sessions_cutoff:
+            count = count + 1
+    return count
 
 # TODO: call count_reaching_outside(signups) again, unchanged, and print it
 # TODO: print count_long_bookings(signups, 4) underneath for comparison
+
+print("cutoff", sessions_cutoff, "gives", count_reaching_outside(signups))
+
+ sessions_cutoff = 2
 
 # ===== Step 4: Pass the Last Member In and Out, Then Trigger an UnboundLocalError =====
 # The coordinator wants each sign-up printed next to the one before it. The
