@@ -97,9 +97,8 @@ with open("/Users/gichuragitau/Desktop/DA_STUDENT_CodeAlongs_Labs archive/module
 def total_sessions(records):
     total = 0
     for row in records:
-        member, class_name, session = row.split(',')
-        total += int(session)
-      
+        sessions = int(records[2])
+    total += sessions
 
     # TODO: add up the sessions column across every record in `records`
     # 45 sessions 
