@@ -21,13 +21,28 @@ ALLOWED_STATUS = ["Open", "In Progress", "Closed"]
 def validate_request(row):
     # TODO: assign `fields` to `row` split on commas
     if len(fields) != EXPECTED_FIELDS:
-        return False, "wrong field count: " + str(len(fields))
+        return False, "Wrong number of fields: expected 5"
     # TODO: unpack `fields` into the five names in the CSV header
     # TODO: if `borough` is empty, return False and "borough is empty"
     # TODO: if `status` is not in ALLOWED_STATUS, return False and a reason
     # TODO: make that reason "status not allowed: " plus `status`
     # TODO: return True and "ok"
-    pass
+    
+def validate_request(row):
+    fields = row.split(",")
+
+    if len(fields) != EXPECTED_FIELDS:
+        return False, "Wrong number of fields: expected 5"
+
+    request_id, complaint_type, borough, days_open, status = fields
+
+    if borough == "":
+        return False, "Missing borough"
+
+    if status not in ALLOWED_STATUS:
+        return False, "Invalid status"
+
+    return True, "ok"
 
 
 print(validate_request("SR-1001,Noise - Residential,Brooklyn,3,Closed"))
@@ -35,9 +50,17 @@ print(validate_request("SR-1004,Rodent,,6,Closed"))
 print(validate_request("SR-1009,Water System,Queens,4,Escalated"))
 
 # Step 1, answer 1:
-#
+# Each row represents one service request submitted to the city.
+# Each row contains a request ID, complaint type, borough,
+# days open, and status.
+# Some rows already contain missing fields, invalid statuses,
+# or incorrect values.
+
 # Step 1, answer 2:
-#
+# The caller uses ok, reason = validate_request(row)
+# to unpack the two returned values.
+# The function returns a tuple containing a Boolean
+# indicating whether the row passed and a reason.
 
 
 # Step 2: Run All 15 Rows Through the Validator and Report Each Rejection
@@ -65,6 +88,7 @@ print("passed Day 1 validation:", valid)
 # TODO: add `days_open` to `total_days` and 1 to `counted`
 # TODO: print the row's ID, "days open:" and `days_open`
 # TODO: after your answers, comment out this step so Step 4 can run
+
 
 print("average days open:", total_days / counted)
 
