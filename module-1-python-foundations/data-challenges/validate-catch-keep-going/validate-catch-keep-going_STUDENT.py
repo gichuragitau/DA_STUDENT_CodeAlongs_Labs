@@ -15,7 +15,8 @@ rows = [line for line in lines[1:] if line]
 # Step 1: Write `validate_request()` to Return a Verdict and a Reason
 # TODO: assign `EXPECTED_FIELDS` to 5
 # TODO: assign `ALLOWED_STATUS` to ["Open", "In Progress", "Closed"]
-
+EXPECTED_FIELDS = 5
+ALLOWED_STATUS = ["Open", "In Progress", "Closed"]
 
 def validate_request(row):
     # TODO: assign `fields` to `row` split on commas
