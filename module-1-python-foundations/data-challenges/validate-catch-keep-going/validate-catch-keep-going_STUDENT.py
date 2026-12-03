@@ -111,15 +111,43 @@ print("passed Day 1 validation:", valid)
 # TODO: print the row's ID, "days open:" and `days_open`
 # TODO: after your answers, comment out this step so Step 4 can run
 
+total_days = 0
+counted = 0
+
+for row in rows:
+    ok, reason = validate_request(row)
+
+    if not ok:
+        continue
+
+    fields = row.split(",")
+    request_id, complaint_type, borough, days_open, status = fields
+
+    days = int(days_open)
+
+    total_days += days
+    counted += 1
+
+    print(request_id, days)
+
+print("Total days:", total_days)
+print("Counted:", counted)
 
 print("average days open:", total_days / counted)
 
 # Step 3, answer 1:
-#
+# I predict that 5 report lines will print before the program crashes.
+# SR-1007 is the row that stops the program because its days_open
+# value is "3 days".
+
 # Step 3, answer 2:
-#
+# The last traceback line should be:
+# ValueError: invalid literal for int() with base 10: '3 days'
+# Five rows were counted before the error occurred.
+
 # Step 3, answer 3:
-#
+##The rows the loop never reached are not processed.
+# Python stops executing the loop when an unhandled error occurs.
 
 
 # Step 4: Rebuild the Report So Every Row Is Counted or Skipped
