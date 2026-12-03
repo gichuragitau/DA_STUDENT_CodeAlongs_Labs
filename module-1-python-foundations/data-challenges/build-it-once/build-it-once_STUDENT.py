@@ -97,7 +97,7 @@ with open("/Users/gichuragitau/Desktop/DA_STUDENT_CodeAlongs_Labs archive/module
 def total_sessions(records):
     total = 0
     for row in records:
-        sessions = int(records[2])
+        sessions = int(row.split(",")[2])
     total += sessions
 
     # TODO: add up the sessions column across every record in `records`
@@ -228,7 +228,7 @@ def count_reaching_outside(records):
     # parameter. Read sessions_cutoff from outside the function instead.
     count = 0
     for record in records:
-        if int(record.split("'")[2]) <= sessions_cutoff:
+        if int(record.split(",")[2]) <= sessions_cutoff:
             count = count + 1
     return count
 
@@ -267,16 +267,21 @@ sessions_cutoff = 2
 
 def log_signup(record, previous_member):
     # TODO: pull the member name out of `record`
+    member = record.split(",")[0]
     # TODO: print the previous member and this one on one line
+    print("Previous:", previous_member,"| current:", member )
     # TODO: return this member's name
-    pass
+    return member
 
 last_member = "nobody yet"
 # TODO: call log_signup on signups[0], then on signups[1], storing
 # what it returns back into last_member each time
-
+last_member = log_signup(signups[0], last_member)
+last_member = log_signup(signups[1], last_member)
 last_seen = "nobody yet"
 
+print("Lines 284-290, creates an unboundLocalError")
+''' 
 def log_signup_broken(record):
     # Leave this body exactly as written. It is supposed to raise.
     print("previous:", last_seen)
@@ -284,6 +289,7 @@ def log_signup_broken(record):
     return last_seen
 
 log_signup_broken(signups[2])
+'''
 
 # Your answer:
 #
@@ -333,16 +339,37 @@ log_signup_broken(signups[2])
 # Three function names. Everything else is yours.
 
 def sessions_in(record):
-    pass
+    session = record.split(",")[2]
+    return int(session) 
+
+print("Sessions_number:",sessions_in("Nia, Yoga, 4"))
+print("Sessions_number:",sessions_in("Tess, Yoga, 5"))
 
 def signups_for(records, member):
-    pass
+    member_list = []
+    for record in records:
+        if record.split(",")[0] == member:
+            member_list.append(record)
+    return member_list
+
+    print(signups_for(signups, "Nia"))
 
 def total_for(records, member):
     # This one should get its work done by calling the other two.
-    pass
+    count = 0
+    for record in signups_for(records,member):
+            count += sessions_in(record)
 
+    return count
 # TODO: print a line per member
+print("Total number of sessions for Nia:", total_for(signups, "Nia"))
+print("Total number of sessions for Omar:", total_for(signups, "Omar"))
+print("Total number of sessions for Tess:", total_for(signups, "Tess"))
+print("Total number of sessions for Rafi:", total_for(signups, "Rafi"))
+print("Total number of sessions for Gwen:", total_for(signups, "Gwen"))
+
+
+
 
 # ===== Step 6: Run total_for() on Five Inputs Nobody Asked For, Then Judge Each Answer =====
 # No new functions. Call the ones you already have on inputs nobody asked
@@ -367,12 +394,33 @@ def total_for(records, member):
 # No new functions. Call the ones you already have, on inputs nobody
 # asked for, and write a verdict beside each printed result.
 
+empty_list = total_for([], "Nia")
+print("1.Empty list total", empty_list)
 # TODO: an empty list
+one_record = total_for(["Nia, Young, 4"])
 # TODO: a list holding exactly one record
+one_record = total_for(["Nia,Spin,4"], "Nia")
+print("2. One record total:", one_record)
 # TODO: a member name that is not in the file at all
+unknown_member = total_for(signups, "Marco")
+print("3. Unknown member total:", unknown_member)
 # TODO: a name that differs from a real member's only by capitalization
+lowercase_member = total_for(signups, "nia")
+print("4. Lowercase name total:", lowercase_member)
 # TODO: then: do the per-member totals add up to the whole-file total?
+all_member_totals = (
+    total_for(signups, "Nia")
+    + total_for(signups, "Omar")
+    + total_for(signups, "Tess")
+    + total_for(signups, "Rafi")
+    + total_for(signups, "Gwen")
+)
 
+print("5. All member totals:", all_member_totals)
+print("6. Whole-file total:", total_sessions(signups))
+
+empty_signups = signups_for([], "Nia")
+print("7. Empty signups:", empty_signups)
 # ----- Share Out: Day 3 -----
 # Last 15 minutes, back together as a class. Bring:
 #
