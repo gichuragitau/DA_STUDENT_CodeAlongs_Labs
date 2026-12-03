@@ -69,14 +69,36 @@ print(validate_request("SR-1009,Water System,Queens,4,Escalated"))
 # TODO: if `ok`, add 1 to `valid`
 # TODO: else print row.split(",")[0], "REJECTED -" and `reason`
 
+valid = 0
+
+for row in rows:
+    ok, reason = validate_request(row)
+
+    if ok:
+        valid += 1
+    else:
+        request_id = row.split(",")[0]
+        print(request_id, reason)
+
+print("Valid rows:", valid)
 print("header:", header)
 print("rows read:", len(rows))
 print("passed Day 1 validation:", valid)
 
 # Step 2, answer 1:
-#
+# I counted 3 rejected rows by hand.
+# SR-1004 has a missing borough.
+# SR-1009 has an invalid status: Escalated.
+# SR-1011 has only 4 fields instead of 5.
+
 # Step 2, answer 2:
-#
+# SR-1007 and SR-1013 passed even though their days_open
+# values are invalid.
+# SR-1007 contains "3 days", which cannot be converted
+# directly into an integer.
+# SR-1013 contains -3, which is a negative number.
+# The validator cannot detect these problems because it
+# only checks the number of fields, borough, and status.
 
 
 # ===== Day 2 =====
